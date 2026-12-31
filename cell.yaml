@@ -3,6 +3,9 @@
 cell: automation
 title: Automation
 port: 3625
+# GET /readyz: 200 when the API role reaches this cell's tables, 503 when not. It wakes a sleeping database, so
+# the uptime monitor stays on /health; only the weekly quality check asks it.
+database_readiness: true
 resources:
   cron-job:
     table: cron_jobs
